@@ -1,0 +1,801 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovePro - Shipments</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #0A1A2F; /* NEW SIDEBAR COLOR */
+            color: white;
+            padding: 20px 0;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+        }
+
+        .logo-image {
+            width: 180px;
+            height: 100px;
+            margin: 0 auto;
+            background: url('/Images/logo.png') no-repeat center center;
+            background-size: 100% 120%;
+            border-radius: 8px;
+        }
+
+        .admin-section {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+
+        .admin-title {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .admin-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .nav-section {
+            padding: 0 20px;
+            margin-bottom: 30px;
+        }
+
+        .nav-title {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+            .nav-menu li {
+                margin-bottom: 12px;
+            }
+
+            .nav-menu a {
+                color: white;
+                text-decoration: none;
+                display: flex;
+                align-items: center;
+                padding: 10px 15px;
+                border-radius: 8px;
+                transition: all 0.3s ease;
+            }
+
+                .nav-menu a:hover {
+                    background: rgba(255,255,255,0.1);
+                }
+
+                .nav-menu a.active {
+                    background: rgba(0,71,171,0.25); /* NEW ACTIVE BLUE */
+                    font-weight: 600;
+                }
+
+        /* Logout button styling */
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #fff;
+            color: #0047AB;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 15px;
+            width: 85%;
+            margin: 15px auto 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .logout-btn:hover {
+                background-color: #e8f1ff;
+                transform: translateY(-2px);
+                box-shadow: 0 3px 6px rgba(0, 71, 171, 0.2);
+            }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            flex: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+            .header h2 {
+                color: #333;
+                font-size: 28px;
+            }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: #777;
+        }
+
+        /* Settings Button */
+        .settings-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #555;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+            .settings-btn:hover {
+                background-color: #f0f0f0;
+            }
+
+        /* Header Buttons */
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn i {
+            font-size: 14px;
+        }
+
+        .btn-filter {
+            background: white;
+            border: 1px solid #dcdcdc;
+        }
+
+        .btn-create {
+            background: #007FFF;
+            color: white;
+        }
+
+        .btn-create:hover {
+    background: #0078D4; /* slightly darker blue */
+}
+
+        /* Table */
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            text-align: left;
+            padding: 16px 10px;
+            background: #f8f9fc;
+            font-weight: 600;
+            color: #555;
+            border-bottom: 1px solid #e4e4e4;
+        }
+
+        td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #eee;
+            color: #444;
+        }
+
+        tr:hover {
+            background: #f9fbff;
+        }
+
+        .status {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        .paid { color: #16a34a; }
+        .due { color: #dc2626; }
+        .delivered { color: #16a34a; }
+        .bad { color: #ea580c; }
+        .returned { color: #475569; }
+        .overload { color: #0ea5e9; }
+
+        /* Modals and other styles from information page */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 600;
+                color: #333;
+            }
+
+            .form-group input, .form-group select {
+                width: 100%;
+                padding: 12px;
+                border: 1px solid #ddd;
+                border-radius: 6px;
+                font-size: 14px;
+            }
+
+                .form-group input:focus, .form-group select:focus {
+                    outline: none;
+                    border-color: #0047AB;
+                }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background-color: #007FFF; /* LIGHT BLUE */
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background-color: #0078D4; /* HOVER BLUE */
+            }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        /* Confirmation Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .confirmation-modal {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            width: 400px;
+            max-width: 90%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .loading-wrapper {
+    display: flex;
+    flex-direction: column; /* stack spinner + text vertically */
+    justify-content: center;
+    align-items: center; /* center perfectly with the spinner */
+}
+
+
+        .modal-message {
+            margin-bottom: 25px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            min-width: 140px;
+        }
+
+        .btn-cancel {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+            .btn-cancel:hover {
+                background-color: #e0e0e0;
+            }
+
+        .btn-confirm {
+            background-color: #0047AB;
+            color: white;
+        }
+
+            .btn-confirm:hover {
+                background-color: #003B92;
+            }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1001;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #0047AB;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            color: white;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main-content {
+                margin-left: 200px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-image"></div>
+        </div>
+
+        <div class="admin-section">
+            <div class="admin-title">ADMIN</div>
+            <div class="admin-name">Administrator</div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">MAIN MENU</div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html"> Dashboard</a></li>
+                <li><a href="information.html"> Information</a></li>
+                <li><a href="#" class="active"> Shipments</a></li>
+                <li><a href="#"> User</a></li>
+                <li><a href="#"> Drivers</a></li>
+                <li><a href="#"> Tracking</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">OTHER</div>
+            <ul class="nav-menu">
+                <li><a href="#"> Reports</a></li>
+            </ul>
+
+            <!-- Added Logout Button -->
+            <button class="logout-btn" onclick="confirmLogout()">
+                <i class="fas fa-sign-out-alt"></i> Log Out
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <h2>Shipments</h2>
+            <div class="user-menu">
+                <div class="user-info">
+                    <div class="user-name">Admin User</div>
+                    <div class="user-role">Administrator</div>
+                </div>
+                <button class="settings-btn" onclick="openSettingsModal()">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ACTION BUTTONS (NO EXPORT INCLUDED) -->
+        <div class="actions">
+            <button class="btn btn-filter"><i class="fa fa-filter"></i> Filter</button>
+            <button class="btn btn-create" onclick="openCreateModal()"><i class="fa fa-plus"></i> Create New</button>
+        </div>
+
+        <div class="table-container">
+            <table id="shipmentsTable">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Tracking Number</th>
+                        <th>Receiver</th>
+                        <th>Origin</th>
+                        <th>Destination</th>
+                        <th>Created On</th>
+                        <th>Charges</th>
+                        <th>Status</th>
+                        <th>Booking</th>
+                        <th>Departure</th>
+                    </tr>
+                </thead>
+
+               <tbody id="shipmentsTableBody">
+    <!-- EMPTY — you will input your own data -->
+</tbody>
+                        
+            </table>
+        </div>
+    </div>
+
+    <!-- Create New Shipment Modal -->
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Shipment</h3>
+                <button class="close-btn" onclick="closeCreateModal()">&times;</button>
+            </div>
+            <form id="createShipmentForm">
+                <div class="form-group">
+                    <label for="receiver">Receiver</label>
+                   <input type="text" id="receiverInput" required>
+</div>
+
+<div class="form-group">
+    <label for="tracking">Tracking Number</label>
+    <input type="text" id="trackingInput" required>
+</div>
+
+<div class="form-group">
+    <label for="origin">Origin</label>
+    <input type="text" id="originInput" required>
+</div>
+
+<div class="form-group">
+    <label for="destination">Destination</label>
+    <input type="text" id="destinationInput" required>
+</div>
+
+<div class="form-group">
+    <label for="created">Created On</label>
+    <input type="date" id="createdInput" required>
+</div>
+
+<div class="form-group">
+    <label for="charges">Charges</label>
+    <input type="text" id="chargesInput" required>
+</div>
+
+<div class="form-group">
+    <label for="status">Status</label>
+    <select id="statusInput" required>
+        <option value="paid">PAID</option>
+        <option value="due">DUE</option>
+        <option value="delivered">DELIVERED</option>
+        <option value="overload">OVERLOAD</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="booking">Booking</label>
+    <input type="date" id="bookingInput" required>
+</div>
+
+<div class="form-group">
+    <label for="departure">Departure</label>
+    <input type="text" id="departureInput" required>
+</div>
+
+<div class="form-actions">
+    <button type="button" class="btn btn-secondary" onclick="closeCreateModal()">Cancel</button>
+    <button type="submit" class="btn btn-primary">Save</button>
+</div>
+
+</form>
+</div>
+</div>
+
+<script>
+
+/* ----------- SAVE TO LOCAL STORAGE ----------- */
+function saveShipments() {
+    const rows = [...document.querySelectorAll("#shipmentsTableBody tr")].map(tr => {
+        const cells = tr.querySelectorAll("td");
+        return {
+            tracking: cells[1].innerText,
+            receiver: cells[2].innerText,
+            origin: cells[3].innerText,
+            destination: cells[4].innerText,
+            created: cells[5].innerText,
+            charges: cells[6].innerText,
+            status: cells[7].innerText,
+            booking: cells[8].innerText,
+            departure: cells[9].innerText
+        };
+    });
+
+    localStorage.setItem("shipmentsData", JSON.stringify(rows));
+}
+
+/* ----------- LOAD SAVED DATA WHEN PAGE OPENS ----------- */
+function loadShipments() {
+    const saved = JSON.parse(localStorage.getItem("shipmentsData")) || [];
+    const tableBody = document.getElementById("shipmentsTableBody");
+
+    saved.forEach(row => {
+        const newRow = `
+            <tr>
+                <td><input type="checkbox"></td>
+                <td>${row.tracking}</td>
+                <td>${row.receiver}</td>
+                <td>${row.origin}</td>
+                <td>${row.destination}</td>
+                <td>${row.created}</td>
+                <td>${row.charges}</td>
+                <td class="status ${row.status.toLowerCase()}">${row.status}</td>
+                <td>${row.booking}</td>
+                <td>${row.departure}</td>
+            </tr>
+        `;
+        tableBody.insertAdjacentHTML("beforeend", newRow);
+    });
+}
+loadShipments(); // RUN WHEN PAGE LOADS
+
+
+/* ----------- CREATE MODAL ----------- */
+function openCreateModal() {
+    document.getElementById("createModal").style.display = "flex";
+}
+
+function closeCreateModal() {
+    document.getElementById("createModal").style.display = "none";
+}
+
+
+/* ----------- ADD NEW SHIPMENT & SAVE ----------- */
+document.getElementById("createShipmentForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const receiver = document.getElementById("receiverInput").value;
+    const tracking = document.getElementById("trackingInput").value;
+    const origin = document.getElementById("originInput").value;
+    const destination = document.getElementById("destinationInput").value;
+    const created = document.getElementById("createdInput").value;
+    const charges = document.getElementById("chargesInput").value;
+    const status = document.getElementById("statusInput").value;
+    const booking = document.getElementById("bookingInput").value;
+    const departure = document.getElementById("departureInput").value;
+
+    const tableBody = document.getElementById("shipmentsTableBody");
+
+    const newRow = `
+        <tr>
+            <td><input type="checkbox"></td>
+            <td>${tracking}</td>
+            <td>${receiver}</td>
+            <td>${origin}</td>
+            <td>${destination}</td>
+            <td>${created}</td>
+            <td>${charges}</td>
+            <td class="status ${status}">${status.toUpperCase()}</td>
+            <td>${booking}</td>
+            <td>${departure}</td>
+        </tr>
+    `;
+
+    tableBody.insertAdjacentHTML("beforeend", newRow);
+
+    saveShipments(); // SAVE TO LOCAL STORAGE
+
+    closeCreateModal();
+    document.getElementById("createShipmentForm").reset();
+});
+
+/* CLOSE MODAL WHEN CLICKING OUTSIDE */
+window.onclick = function(event) {
+    const modal = document.getElementById("createModal");
+    if (event.target === modal) {
+        closeCreateModal();
+    }
+}
+
+</script>
+
+<!-- LOGOUT CONFIRMATION MODAL -->
+<div id="logoutModal" class="modal-overlay" style="display:none;">
+    <div class="confirmation-modal">
+        <div class="modal-title">Confirm Logout</div>
+        <div class="modal-message">Are you sure you want to log out?</div>
+
+        <div class="modal-buttons">
+            <button class="modal-btn btn-cancel" onclick="closeLogoutModal()">Stay Logged In</button>
+            <button class="modal-btn btn-confirm" onclick="logoutNow()">Log Me Out</button>
+        </div>
+    </div>
+</div>
+
+<!-- LOGOUT LOADING ANIMATION -->
+<div id="loadingOverlay" class="loading-overlay" style="display:none;">
+    <div class="loading-wrapper">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Logging Out...</div>
+    </div>
+</div>
+
+
+<script>
+/* ---------------- LOGOUT SYSTEM ---------------- */
+
+function confirmLogout() {
+    document.getElementById("logoutModal").style.display = "flex";
+}
+
+function closeLogoutModal() {
+    document.getElementById("logoutModal").style.display = "none";
+}
+
+function logoutNow() {
+    document.getElementById("logoutModal").style.display = "none";
+    document.getElementById("loadingOverlay").style.display = "flex";
+
+    setTimeout(() => {
+        window.location.href = "index.html"; // ← change if your login file is different
+    }, 1500);
+}
+</script>
+

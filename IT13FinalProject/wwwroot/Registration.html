@@ -1,0 +1,356 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MovePro - Registration</title>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    background: 
+        linear-gradient(to right, rgba(0, 102, 204, 0.6), rgba(0, 102, 204, 0)), 
+        url("Images/truckbg6.png") no-repeat center center/cover;
+    padding-right: 160px; 
+}
+
+
+
+        .container {
+            display: flex;
+            width: 700px;
+            height: 580px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+            background: #fff;
+        }
+
+        /* LEFT PANEL */
+        .left-panel {
+            width: 40%;
+            background: url('Images/truck2.PNG') no-repeat center center;
+            background-size: cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .left-panel-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .left-panel h1 {
+            font-size: 32px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .left-panel p {
+            font-size: 14px;
+            color: white;
+            opacity: 0.9;
+        }
+
+        /* RIGHT PANEL */
+        .right-panel {
+            width: 60%;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .right-panel p {
+            font-size: 14px;
+            color: #777;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 10px 40px 10px 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #007FFF;
+            box-shadow: 0 0 8px rgba(0, 127, 255, 0.4);
+            outline: none;
+        }
+
+        .input-group.password-group {
+            position: relative;
+        }
+
+input::-ms-reveal,
+input::-ms-clear {
+    display: none !important;
+}
+
+input[type="password"]::-webkit-textfield-decoration-container {
+    display: none;
+}
+
+
+  
+
+        .eye-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .eye-open, .eye-closed {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            transition: opacity 0.3s ease;
+        }
+
+        .eye-closed {
+            opacity: 0;
+        }
+
+        .show-password.showing .eye-open {
+            opacity: 0;
+        }
+
+        .show-password.showing .eye-closed {
+            opacity: 1;
+        }
+
+
+       
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 34px;
+            cursor: pointer;
+            color: #777;
+            background: none;
+            border: none;
+            transition: all 0.3s ease;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            padding: 0;
+        }
+
+        .show-password:hover {
+            color: #007FFF;
+        }
+
+
+        /* Register Button */
+        .register-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #0047AB;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .register-btn:hover {
+            background-color: #0047AB;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 10px rgba(0, 127, 255, 0.4);
+        }
+
+        
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .login-link a {
+            color: #007FFF;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+            <div class="left-panel-content">
+                <h1>MovePro</h1>
+                <p>Create your account and start managing shipments today!</p>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right-panel">
+            <h2>Create Account</h2>
+            <p>Fill in the details to register</p>
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Enter full name">
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="Enter email address">
+            </div>
+
+            <div class="input-group password-group">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Enter password">
+
+    <button type="button" class="show-password" id="togglePassword">
+        <span class="eye-icon">
+            <!-- Eye Open -->
+            <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+
+            <!-- Eye Closed -->
+            <svg class="eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+        </span>
+    </button>
+</div>
+
+
+            <div class="input-group">
+                <label>Role</label>
+                <select id="role">
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+
+            <button class="register-btn">Register</button>
+
+            <div class="login-link">
+                <p>Already have an account? <a href="index.html">Login here</a></p>
+            </div>
+
+        </div>
+
+    </div>
+
+<script>
+   
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+
+    togglePassword.addEventListener("click", function () {
+        const isPassword = passwordInput.type === "password";
+        passwordInput.type = isPassword ? "text" : "password";
+        this.classList.toggle("showing");
+    });
+
+   
+    const registerBtn = document.querySelector(".register-btn");
+
+    registerBtn.addEventListener("click", function () {
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const role = document.getElementById("role").value;
+
+        
+        if (!name || !email || !password) {
+            alert("Please fill all fields.");
+            return;
+        }
+
+ 
+        const userData = {
+            name: name,
+            email: email,
+            password: password,
+            role: role
+        };
+
+        localStorage.setItem("MoveProUser", JSON.stringify(userData));
+
+        
+        alert("Account created!");
+
+        
+        window.location.href = "index.html";
+    });
+</script>
+
+
+</body>
+</html>
